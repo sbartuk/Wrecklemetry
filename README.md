@@ -1,4 +1,4 @@
-# Wrecklemetry for Wreckfest 2
+# Wrecklemetry 0.1 for Wreckfest 2
 
 Wrecklemetry is a Windows telemetry dashboard for Wreckfest 2. View live graphs, record sessions to CSV and review individual laps. Each channel shows the maximum, minimum and average for the visible time range. Four damper histograms show suspension movement at each wheel.
 

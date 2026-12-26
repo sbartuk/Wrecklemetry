@@ -6,6 +6,12 @@ using System.Net;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly:System.Reflection.AssemblyTitle("Wrecklemetry")]
+[assembly:System.Reflection.AssemblyProduct("Wrecklemetry")]
+[assembly:System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.1")]
+
 namespace Wrecklemetry {
 static class Program {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();

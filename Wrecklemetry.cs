@@ -77,7 +77,8 @@ sealed partial class Dashboard : Form {
     double RightTime {get{return Math.Max(span,review==null?Last:end);}}
     double LeftTime {get{return RightTime-span;}}
     internal Dashboard(bool test,string folder) {
-        Text="Wrecklemetry    /    Wreckfest 2 telemetry";
+        Text="Wrecklemetry 0.1    /    Wreckfest 2 telemetry";
+        Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor=Bg;DoubleBuffered=true;KeyPreview=true;
         AutoScaleMode=AutoScaleMode.None;
         MinimumSize=new Size(1010,660);
@@ -225,8 +226,8 @@ sealed partial class Dashboard : Form {
     }
     void Chrome(Frame f){
         Box(Panel,0,0,W,56);Stroke(Line,0,55,W,55);
-        for(int i=0;i<3;i++)Stroke(i==2?Blue:Mint,28+i*10,39,37+i*10,17,6);
-        Label("WRECKLEMETRY",69,28,18,Ink,true);Label("WRECKFEST 2",232,29,13,Dim,true);
+        if(Icon!=null)g.DrawIcon(Icon,new Rectangle(24,10,36,36));
+        Label("WRECKLEMETRY",69,28,18,Ink,true);Label("v0.1",234,29,14,Mint,true);
         string status=demo?"EXAMPLE":review!=null?"REVIEW":feed.live?"LIVE":feed.error!=""?"CHECK FEED":"WAITING";
         Color sc=demo?Gold:review!=null?Blue:feed.live?Mint:Dim;
         Box(sc,335,25,7,7);Label(status,352,28,13,sc,true);
