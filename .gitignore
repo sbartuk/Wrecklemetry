@@ -1,0 +1,10 @@
+/Checks/
+/Recordings/
+/GPU logs/
+*.csv
+*.json
+*.log
+*.pdb
+*.zip
+*.lnk
+*.tmp
