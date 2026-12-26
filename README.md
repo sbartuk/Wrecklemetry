@@ -1,7 +1,9 @@
-# Wrecklemetry for Wreckfest 2
+﻿# Wrecklemetry for Wreckfest 2
 
-A Windows telemetry dashboard for live driving, CSV replay, lap comparison and damper analysis. This is an independent fan project.
-    
+Wrecklemetry is a free Windows app that lets you see what your car is doing in Wreckfest 2. Drive a few laps, then replay the data to see where you lost speed, which wheels spun up or how the suspension handled a jump.
+
+The app listens to the telemetry Wreckfest 2 sends to your PC. It draws live graphs and saves each run as a CSV file you can open later. You can leave it minimised while you race. It works with standard and modded cars and does not change their physics or setups. This is an independent fan project.
+
 [Download Wrecklemetry for Windows](https://github.com/sbartuk/Wrecklemetry/releases/latest/download/Wrecklemetry-Windows.zip) · [Source and build instructions](#build-and-test)
 
 ![Driving graphs with example data](images/Driving.png)
@@ -12,6 +14,14 @@ A Windows telemetry dashboard for live driving, CSV replay, lap comparison and d
 2. Click **Example** for a simulated run, or press **End** to return to live recording.
 3. For live data, run Wreckfest 2 once, then close it. Run **Enable Telemetry.cmd**. The helper only accepts a single recognised default player configuration. If you have custom settings, keep them and configure the Pino UDP feed for 127.0.0.1 port 23123 yourself.
 4. Open Wrecklemetry and drive in Wreckfest 2. **Waiting** changes to **Live** when the first race packets arrive. Leave the app running while you drive. It can record while minimised.
+
+## What can I learn from a run?
+
+**Did the engine cut power in a slide?** Open **Powertrain**. Zoom in on the moment the revs dropped and move the cursor across it. Look at throttle, gear, RPM and torque at the same instant. If throttle stays high and torque stays steady as revs fall, horsepower will fall too. A sudden torque drop at steady throttle is a different clue. Check the gear change and rev limiter before drawing conclusions.
+
+**Which wheels are losing grip?** Open **Traction**. Compare front and rear slip as you accelerate out of the corner. A wheel showing +50% is spinning about one and a half times as fast as it would when rolling freely. Use a straight section to compare front and rear driving force. The game reports what reaches the road, so this measurement alone cannot tell you the centre differential setting.
+
+**What happens when I land a jump?** Find the landing in **Suspension** and compare travel and vertical load at all four corners. Open **Dampers** to see how much time each corner spent compressing and extending over the lap. Try one setup change, drive the same section again and compare the two recordings.
 
 ## Review a run
 
