@@ -46,14 +46,6 @@ Green markers show the start of each lap and the time for the lap just completed
 
 ![Damper histograms with example data](images/Dampers.png)
 
-## Four-wheel drive
-
-On a level straight, try a standing start, then a smooth pull from 30 to 100 km/h at 70–80% throttle. Use **Traction** to compare left and right wheel slip at each axle. A positive 100% slip reading indicates a wheel spinning twice as fast as free rolling. A locked wheel reads −100%.
-
-The 75% line is a fixed reference for comparing rear bias. The plotted share uses longitudinal force at the rear tyres divided by the total at all four tyres. Tyre grip, weight transfer and differential behaviour affect the result. It cannot establish the internal torque split.
-
-The footer sums the magnitudes of the axle forces across the visible qualifying samples and shows the rear percentage after 15 samples. It filters for forward gears, speed of at least 15 km/h, throttle of at least 65%, little steering and braking, low lateral acceleration, four loaded wheels, and no more than 15% absolute slip per wheel. Both axles must act in the same direction with at least 1,000 N combined. Gaps during heavy wheelspin are expected. The slip graphs remain visible.
-
 ## Other views
 
 - **Driving** shows speed, revs, gears, steering and pedals.
