@@ -1,8 +1,6 @@
-﻿# Wrecklemetry for Wreckfest 2
+# Wrecklemetry for Wreckfest 2
 
-Wrecklemetry is a free Windows app that lets you see what your car is doing in Wreckfest 2. Drive a few laps, then replay the data to see where you lost speed, which wheels spun up or how the suspension handled a jump.
-
-The app listens to the telemetry Wreckfest 2 sends to your PC. It draws live graphs and saves each run as a CSV file you can open later. You can leave it minimised while you race. It works with standard and modded cars and does not change their physics or setups. This is an independent fan project.
+Wrecklemetry is a Windows telemetry dashboard for Wreckfest 2. View live graphs, record sessions to CSV and review individual laps. Each channel shows the maximum, minimum and average for the visible time range. Four damper histograms show suspension movement at each wheel.
 
 [Download Wrecklemetry for Windows](https://github.com/sbartuk/Wrecklemetry/releases/latest/download/Wrecklemetry-Windows.zip) · [Source and build instructions](#build-and-test)
 
@@ -14,14 +12,6 @@ The app listens to the telemetry Wreckfest 2 sends to your PC. It draws live gra
 2. Click **Example** for a simulated run, or press **End** to return to live recording.
 3. For live data, run Wreckfest 2 once, then close it. Run **Enable Telemetry.cmd**. The helper only accepts a single recognised default player configuration. If you have custom settings, keep them and configure the Pino UDP feed for 127.0.0.1 port 23123 yourself.
 4. Open Wrecklemetry and drive in Wreckfest 2. **Waiting** changes to **Live** when the first race packets arrive. Leave the app running while you drive. It can record while minimised.
-
-## What can I learn from a run?
-
-**Did the engine cut power in a slide?** Open **Powertrain**. Zoom in on the moment the revs dropped and move the cursor across it. Look at throttle, gear, RPM and torque at the same instant. If throttle stays high and torque stays steady as revs fall, horsepower will fall too. A sudden torque drop at steady throttle is a different clue. Check the gear change and rev limiter before drawing conclusions.
-
-**Which wheels are losing grip?** Open **Traction**. Compare front and rear slip as you accelerate out of the corner. A wheel showing +50% is spinning about one and a half times as fast as it would when rolling freely. Use a straight section to compare front and rear driving force. The game reports what reaches the road, so this measurement alone cannot tell you the centre differential setting.
-
-**What happens when I land a jump?** Find the landing in **Suspension** and compare travel and vertical load at all four corners. Open **Dampers** to see how much time each corner spent compressing and extending over the lap. Try one setup change, drive the same section again and compare the two recordings.
 
 ## Review a run
 
@@ -46,18 +36,11 @@ Green markers show the start of each lap and the time for the lap just completed
 
 ![Damper histograms with example data](images/Dampers.png)
 
-## Four-wheel drive
+## Graph views
 
-On a level straight, try a standing start, then a smooth pull from 30 to 100 km/h at 70–80% throttle. Use **Traction** to compare left and right wheel slip at each axle. A positive 100% slip reading indicates a wheel spinning twice as fast as free rolling. A locked wheel reads −100%.
-
-The 75% line is a fixed reference for comparing rear bias. The plotted share uses longitudinal force at the rear tyres divided by the total at all four tyres. Tyre grip, weight transfer and differential behaviour affect the result. It cannot establish the internal torque split.
-
-The footer sums the magnitudes of the axle forces across the visible qualifying samples and shows the rear percentage after 15 samples. It filters for forward gears, speed of at least 15 km/h, throttle of at least 65%, little steering and braking, low lateral acceleration, four loaded wheels, and no more than 15% absolute slip per wheel. Both axles must act in the same direction with at least 1,000 N combined. Gaps during heavy wheelspin are expected. The slip graphs remain visible.
-
-## Other views
-
+- **Traction** shows wheel slip, front and rear driving force and the rear share of tyre force during qualifying straight-line acceleration. The footer summarises the visible qualifying samples. A gap means there is no qualifying data for that interval.
 - **Driving** shows speed, revs, gears, steering and pedals.
-- **Powertrain** compares road and driveline speeds with RPM, the limiter, torque and horsepower. Use this for the School Bus 2000 V8.
+- **Powertrain** compares road and driveline speeds with RPM, the limiter, torque and horsepower.
 - **Suspension** shows load, travel and camber per wheel.
 - **Dynamics** shows acceleration, yaw, slip angles, wheel RPM and lateral tyre forces.
 - **Temperatures** shows engine heat, oil and manifold pressures, and any available inner and tread temperatures. Only positive Kelvin readings are converted to Celsius. Missing readings leave blank CSV cells.
@@ -66,7 +49,7 @@ The footer sums the magnitudes of the axle forces across the visible qualifying 
 
 Wrecklemetry reads the Wreckfest 2 Pino revision 7 main packet on 127.0.0.1 port 23123. It saves numeric player data in the Recordings folder. A pause in data of two seconds, a vehicle or circuit change, a session restart or 108,000 samples can start a new file. Old files stay on disk until you remove them.
 
-With the game closed, **Restore Telemetry.cmd** restores the backed-up player settings and **Enable Telemetry.cmd** re-enables the local feed. Both helpers check the original settings and stop if the file has changed unexpectedly. No dedicated server is needed.
+With the game closed, **Restore Telemetry.cmd** restores the backed-up player settings and **Enable Telemetry.cmd** re-enables the local feed. Both helpers check the original settings and stop if the file has changed unexpectedly.
 
 
 ## Build and test
